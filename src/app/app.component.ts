@@ -8,10 +8,17 @@ import { LoaderDelayService } from './servicesAndDirectives/loader-delay.service
 })
 export class AppComponent implements OnInit {
 constructor(loaderDelay:LoaderDelayService){
-    loaderDelay.loader()
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.Timer = false
+      loaderDelay.loaderDelay = 0
+      loaderDelay.loaderDelay1 = '0ms'
+    } else {
+      loaderDelay.loader()
+    }
   }
   Timer: boolean = true
   ngOnInit(): void {
+    if (!this.Timer) return
     setTimeout(() => { this.Timer = false },1500)
   }
 }
